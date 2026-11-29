@@ -4,10 +4,10 @@
   "type": "app",
   "component_id": "app-robo-perception",
   "display_name": "Robo Perception",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "release_status": "development",
   "owner": "Mateusz Pomianek",
-  "license_spdx": "UNDECIDED",
+  "license_spdx": "Apache-2.0",
   "platforms": [
     "desktop"
   ],

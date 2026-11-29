@@ -29,7 +29,7 @@ class ContractTests(unittest.TestCase):
         path = destination / "config/component.json"
         comp = json.loads(path.read_text(encoding="utf-8"))
         comp.update(component_id="REPLACE_APP_ID", display_name="REPLACE_APP_TITLE",
-                    owner="REPLACE_OWNER", release_status="scaffold")
+                    owner="REPLACE_OWNER", release_status="scaffold", license_spdx="UNDECIDED")
         path.write_text(json.dumps(comp), encoding="utf-8")
         path = destination / "PROJECT_STATE.yaml"
         state = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -45,7 +45,11 @@ class ContractTests(unittest.TestCase):
     def test_release_remains_blocked_by_default(self):
         errors = check(ROOT, "release")
         self.assertIn("GATE BLOCKED: tests_executed", errors)
-        self.assertIn("LICENSE: placeholder or missing license text", errors)
+        self.assertNotIn("LICENSE: placeholder or missing license text", errors)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.fixture(Path(tmp))
+            (root / "LICENSE").write_text("LICENSE UNDECIDED")
+            self.assertIn("LICENSE: placeholder or missing license text", check(root, "release"))
 
     def test_missing_required_file_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -137,7 +141,7 @@ class ContractTests(unittest.TestCase):
             root = self.fixture(Path(tmp))
             p = root / "PROJECT_STATE.yaml"
             p.write_text(p.read_text(encoding="utf-8").replace(
-                'source_version: 0.1.0', 'source_version: 9.9.9'), encoding="utf-8")
+                f'source_version: {json.loads((root / "config/component.json").read_text())["version"]}', 'source_version: invalid'), encoding="utf-8")
             self.assertIn("VERSION: state/source version mismatch", check(root))
 
     def release_fixture(self, root: Path, checksum: str) -> Path:
