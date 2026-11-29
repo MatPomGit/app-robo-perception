@@ -34,3 +34,17 @@ class OfflinePerceptionTests(unittest.TestCase):
                            capture_output=True,text=True,timeout=10)
         self.assertEqual(p.returncode,0,p.stderr)
         self.assertEqual(json.loads(p.stdout)["frame_count"],2)
+
+    def test_demo_and_version(self):
+        cli = [sys.executable, str(ROOT / "src/perception_cli.py")]
+        version = json.loads((ROOT / "config/component.json").read_text())["version"]
+        p = subprocess.run(cli + ["--version"], capture_output=True, text=True, timeout=10)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(p.stdout.strip(), version)
+        p = subprocess.run(cli + ["--demo", "--summary"], capture_output=True, text=True, timeout=10)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("Frames: 2", p.stdout)
+        self.assertIn("50.0% valid samples", p.stdout)
+        p = subprocess.run(cli, capture_output=True, text=True, timeout=10)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("--demo", p.stdout)

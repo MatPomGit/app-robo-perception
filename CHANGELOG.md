@@ -26,3 +26,8 @@
 ## 0.1.0 (2026-11-29)
 
 - Pierwsze CLI odtwarzania i analizy ramek przez niezależne API lib-prct.
+
+## 0.2.0 (2026-11-29)
+
+- Jednokomendowy tryb demonstracyjny, czytelne podsumowanie i dynamiczna wersja CLI.
+- Apache-2.0 dla kodu własnego; testy niezależne od numeru wydania.
