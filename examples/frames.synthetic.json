@@ -1,0 +1,29 @@
+[
+  {
+    "sensor_id": "rgb",
+    "clock_id": "synthetic",
+    "timestamp_ns": 100,
+    "modality": "rgb",
+    "width": 1,
+    "height": 1,
+    "unit": "uint8",
+    "values": [
+      0,
+      128,
+      255
+    ]
+  },
+  {
+    "sensor_id": "depth",
+    "clock_id": "synthetic",
+    "timestamp_ns": 105,
+    "modality": "depth",
+    "width": 2,
+    "height": 1,
+    "unit": "m",
+    "values": [
+      1,
+      0
+    ]
+  }
+]

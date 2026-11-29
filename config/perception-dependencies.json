@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "dependencies": [
+    {
+      "repository": "MatPomGit/lib-prct",
+      "commit": "0b5bfc6f7ef4146cead2b149612d67eca6e4b1f0",
+      "package": "lib_prct",
+      "version": "0.1.0",
+      "status": "development_candidate"
+    }
+  ],
+  "planned": [
+    {
+      "repository": "MatPomGit/lib-ros",
+      "purpose": "optional ROS 2 acquisition",
+      "status": "not_implemented"
+    }
+  ]
+}

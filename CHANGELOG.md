@@ -22,3 +22,7 @@
 - W CI budowana i kontrolowana jest wynikowa witryna MkDocs bez publikacji.
 - Rozszerzono filtr poleceń agentowych i aktywnego HTML, walidację tytułu aplikacji oraz regresję negatywną.
 - Ustawienia rulesetu `main` wymagają odrębnej administracyjnej zmiany; automatyczny PASS nie oznacza approval ani merge.
+
+## 0.1.0 (2026-11-29)
+
+- Pierwsze CLI odtwarzania i analizy ramek przez niezależne API lib-prct.
