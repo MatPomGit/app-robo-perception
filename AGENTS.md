@@ -78,3 +78,11 @@ Przeczytaj lokalne `AGENTS.md` **tylko dla profili rzeczywiście objętych zadan
 ## KISS i wersjonowanie
 
 Preferuj prostą obsługę i małe, bezpośrednie funkcje. Podstawowa operacja powinna wymagać najwyżej jednego polecenia lub wyboru pliku. Używaj zrozumiałych komunikatów i bezpiecznych wartości domyślnych; nie dodawaj frameworków, warstw konfiguracji ani zależności bez mierzalnej potrzeby. SemVer jest obowiązkowy; testy odczytują bieżącą wersję z metadanych i sprawdzają format, spójność lub zachowanie, nigdy nie wymagają konkretnej wersji wydania. Stałe wersje w izolowanych negatywnych fixture i przypięte zależności reprodukcyjne są dopuszczalne.
+
+## GUI (KISS)
+Jeśli GUI jest potrzebne, twórz prosty, surowy interfejs: standardowe kontrolki, neutralne kolory, zwarty układ i czytelne statusy/logi. Okno desktopowe domyślnie ok. 760×530 px (wzorzec AutoCzat), skalowalne; bez wymuszonej maksymalizacji, ozdobników i nadmiaru paneli. Dopasuj rozmiar do zadania, DPI i dostępności; nie blokuj uzasadnionych wyjątków.
+
+Python: `python run.py` tworzy lokalne `.venv`, instaluje przypięte zależności runtime przy pierwszym uruchomieniu i zmianie manifestu. Bez globalnego pip i sudo; błąd instalacji blokuje start.
+
+## Aparatura (Devices)
+Jeśli aplikacja korzysta z rzeczywistych urządzeń, źródłem kontraktów, kalibracji i diagnostyki jest `MatPomGit/devices`. Używaj ID urządzenia i przypiętego SHA; nie kopiuj prywatnego inwentarza. Dostęp wyłącznie na uprawnionym stanowisku; tryb offline, mock i CI nie wymagają prywatnego repo. Brak sprzętu oznacza NOT_RUN.

@@ -9,3 +9,5 @@ Podaj zweryfikowane polecenia instalacji, uruchomienia i zatrzymania **jedynie n
 Przed każdą operacją modyfikującą środowisko sprawdź uprawnienia, właściwy SHA, izolację, możliwe działania uboczne i dostępność zasobów. Nie przerywaj obliczeń innych osób i nie udostępniaj prywatnych logów. Brak środowiska oznacza `NOT_RUN`.
 
 Zobacz [instalację](../installation.md), [wdrożenie](../architecture/deployment.md), [wydania](../releases.md) i [obsługę incydentów](../security/incident-response.md).
+
+Start: `python run.py` (GUI) lub `python run.py --demo --summary` (CLI). Launcher tworzy `.venv` i instaluje manifest runtime. Przy awarii sprawdź Python/Git/sieć i ponów start; nie instaluj globalnie.
