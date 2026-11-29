@@ -52,10 +52,10 @@ jobs:
           set -euo pipefail
           sha=$(python -c 'import json; print(json.load(open("config/perception-dependencies.json"))["dependencies"][0]["commit"])')
           [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
-          git init "$RUNNER_TEMP/lib-prct"
-          git -C "$RUNNER_TEMP/lib-prct" fetch --no-tags --depth=1 https://github.com/MatPomGit/lib-prct.git "$sha"
-          git -C "$RUNNER_TEMP/lib-prct" checkout --detach FETCH_HEAD
-          test "$(git -C "$RUNNER_TEMP/lib-prct" rev-parse HEAD)" = "$sha"
-          echo "PYTHONPATH=$RUNNER_TEMP/lib-prct/src" >> "$GITHUB_ENV"
+          git init "$RUNNER_TEMP/lib-vis"
+          git -C "$RUNNER_TEMP/lib-vis" fetch --no-tags --depth=1 https://github.com/MatPomGit/lib-vis.git "$sha"
+          git -C "$RUNNER_TEMP/lib-vis" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/lib-vis" rev-parse HEAD)" = "$sha"
+          echo "PYTHONPATH=$RUNNER_TEMP/lib-vis/src" >> "$GITHUB_ENV"
       - name: Run unit, smoke and negative tests
         run: python -m unittest discover -s tests -v
