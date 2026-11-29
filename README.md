@@ -7,18 +7,19 @@ Aplikacja do lokalnej analizy nagrań ramek RGB, głębi i LWIR. Raportuje jako�
 Python 3.11+ i Git. W izolowanym środowisku:
 
 ```bash
-python -m pip install -r requirements.txt
-python src/perception_cli.py --demo --summary
+python run.py --demo --summary
 ```
 
 Okno aplikacji (opcjonalna systemowa obsługa Tk):
 
 ```bash
-python src/perception_cli.py --gui
+python run.py --gui
 ```
 
-Wybierz Open recording lub Demo, a następnie opcjonalnie Save report. CLI: `python src/perception_cli.py dane.json --summary`; bez `--summary` otrzymasz JSON. Parowanie: `--left rgb --right depth --tolerance-ns 5`. Opcje: `--help`, `--version`.
+Wybierz Open recording lub Demo, a następnie opcjonalnie Save report. CLI: `python run.py dane.json --summary`; bez `--summary` otrzymasz JSON. Parowanie: `--left rgb --right depth --tolerance-ns 5`. Opcje: `--help`, `--version`.
 
 Raport nie zawiera surowych próbek, ale identyfikatory i czasy mogą być wrażliwe. Nie zapisuje danych automatycznie, nie komunikuje się z robotem. ROS 2, podgląd obrazów i kalibracja urządzeń pozostają planowane. Brak walidacji na fizycznych sensorach.
 
 Kod własny: [Apache-2.0](LICENSE). Zewnętrzne zależności i dane zachowują własne warunki. Brak zatwierdzonego wydania.
+
+`python run.py` otwiera okno; pierwsze uruchomienie tworzy `.venv` i instaluje przypięte zależności. Tkinter, Python i Git muszą być dostępne w systemie.
