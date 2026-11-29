@@ -1,6 +1,6 @@
 """Offline frame inspection; no network, hardware or robot commands."""
-import argparse
 from __future__ import annotations
+import argparse
 from dataclasses import asdict
 import json
 from pathlib import Path
