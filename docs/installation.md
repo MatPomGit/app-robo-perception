@@ -1,5 +1,3 @@
 # Instalacja
 
-Uzupełnij **po** wdrożeniu konkretnego stosu technologicznego. Opisz wymagania systemu, instrukcję środowiska izolowanego, sposób użycia stabilnego wydania i sprawdzenie checksum.
-Przykłady mają używać przypiętej wersji, tagu lub SHA, nie przypadkowego HEAD.
-Zależności nie są instalowane automatycznie podczas walidacji szablonu.
+W izolowanym środowisku pobierz lib-prct w rewizji zapisanej w `config/perception-dependencies.json`, zainstaluj lokalnie i wykonaj polecenie z README. Brak gotowego instalatora oraz zdalnej publikacji.

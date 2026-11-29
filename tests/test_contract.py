@@ -25,6 +25,18 @@ class ContractTests(unittest.TestCase):
             ignore=shutil.ignore_patterns(".git", ".venv", ".venv-ci",
                                           "__pycache__", "site", "outputs"),
         )
+        # Reconstruct a neutral template metadata fixture for initializer and release tests.
+        path = destination / "config/component.json"
+        comp = json.loads(path.read_text(encoding="utf-8"))
+        comp.update(component_id="REPLACE_APP_ID", display_name="REPLACE_APP_TITLE",
+                    owner="REPLACE_OWNER", release_status="scaffold")
+        path.write_text(json.dumps(comp), encoding="utf-8")
+        path = destination / "PROJECT_STATE.yaml"
+        state = yaml.safe_load(path.read_text(encoding="utf-8"))
+        state.update(component_id="REPLACE_COMPONENT_ID", owner="REPLACE_OWNER", lifecycle="scaffold")
+        path.write_text(yaml.safe_dump(state, sort_keys=False), encoding="utf-8")
+        path = destination / "CITATION.cff"
+        path.write_text(path.read_text(encoding="utf-8").replace('title: "Robo Perception"', 'title: "REPLACE_APP_TITLE"'), encoding="utf-8")
         return destination
 
     def test_scaffold_passes(self):
