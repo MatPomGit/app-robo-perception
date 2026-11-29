@@ -52,7 +52,7 @@ class OfflinePerceptionTests(unittest.TestCase):
     def test_dependency_installation_pin_matches_manifest(self):
         dep = json.loads((ROOT / "config/perception-dependencies.json").read_text())["dependencies"][0]
         requirement = (ROOT / "requirements.txt").read_text().strip()
-        self.assertEqual(requirement, f"lib-prct @ git+https://github.com/{dep['repository']}.git@{dep['commit']}")
+        self.assertEqual(requirement, f"{dep['package'].replace(chr(95), chr(45))} @ git+https://github.com/{dep['repository']}.git@{dep['commit']}")
         self.assertRegex(dep["commit"], r"^[0-9a-f]{40}$")
 
     def test_gui_analysis_uses_same_report_as_cli(self):
