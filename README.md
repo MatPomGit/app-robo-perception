@@ -4,7 +4,7 @@ Aplikacja badawcza do analizy zarejestrowanych ramek RGB, głębi oraz LWIR. Pie
 
 ```bash
 git clone https://github.com/MatPomGit/lib-prct.git
-git -C lib-prct checkout 0b5bfc6f7ef4146cead2b149612d67eca6e4b1f0
+git -C lib-prct checkout 42b246aeb5d7f95662e377b7071eaa811b6b1d26
 python -m pip install -e lib-prct
 python src/perception_cli.py examples/frames.synthetic.json --left rgb --right depth --tolerance-ns 5
 ```
