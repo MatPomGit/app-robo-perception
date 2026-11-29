@@ -3,9 +3,9 @@
   "dependencies": [
     {
       "repository": "MatPomGit/lib-prct",
-      "commit": "42b246aeb5d7f95662e377b7071eaa811b6b1d26",
+      "commit": "8a4a8eea5b6c90bfebed38fcaeaf2bc4a2c91494",
       "package": "lib_prct",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "development_candidate"
     }
   ],

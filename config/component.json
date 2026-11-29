@@ -4,7 +4,7 @@
   "type": "app",
   "component_id": "app-robo-perception",
   "display_name": "Robo Perception",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "release_status": "development",
   "owner": "Mateusz Pomianek",
   "license_spdx": "Apache-2.0",
@@ -13,7 +13,8 @@
   ],
   "runtime": "Python >=3.11; offline replay",
   "interface_types": [
-    "cli"
+    "cli",
+    "gui"
   ],
   "source_paths": [
     "src"
@@ -26,7 +27,8 @@
   "repository_url": "https://github.com/MatPomGit/app-robo-perception",
   "documentation_url": "https://github.com/MatPomGit/app-robo-perception#readme",
   "dependency_lockfiles": [
-    "config/perception-dependencies.json"
+    "config/perception-dependencies.json",
+    "requirements.txt"
   ],
   "consumers": [],
   "related_msc_repositories": []

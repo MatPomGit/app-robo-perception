@@ -48,3 +48,22 @@ class OfflinePerceptionTests(unittest.TestCase):
         p = subprocess.run(cli, capture_output=True, text=True, timeout=10)
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("--demo", p.stdout)
+
+    def test_dependency_installation_pin_matches_manifest(self):
+        dep = json.loads((ROOT / "config/perception-dependencies.json").read_text())["dependencies"][0]
+        requirement = (ROOT / "requirements.txt").read_text().strip()
+        self.assertEqual(requirement, f"lib-prct @ git+https://github.com/{dep['repository']}.git@{dep['commit']}")
+        self.assertRegex(dep["commit"], r"^[0-9a-f]{40}$")
+
+    def test_gui_analysis_uses_same_report_as_cli(self):
+        from perception_gui import analyse_file
+        from perception_cli import format_summary
+        path = ROOT / "examples/frames.synthetic.json"
+        report, summary = analyse_file(path)
+        self.assertEqual(report, inspect(load_frames(path)))
+        self.assertEqual(summary, format_summary(report))
+        self.assertIn("Frames: 2", summary)
+
+    def test_gui_rejects_conflicting_options(self):
+        p = subprocess.run([sys.executable, str(ROOT / "src/perception_cli.py"), "--gui", "--demo"], capture_output=True, text=True, timeout=10)
+        self.assertEqual(p.returncode, 2)

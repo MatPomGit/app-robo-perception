@@ -54,16 +54,30 @@ def inspect(frames: list[Frame], left: str | None = None, right: str | None = No
                              "tolerance_ns": tolerance_ns}
     return report
 
+def format_summary(report: dict) -> str:
+    lines = [f"Frames: {report['frame_count']}"]
+    for row in report["frames"]:
+        lines.append(f"{row['sensor_id']} ({row['modality']}): {row['quality']['valid_fraction']:.1%} valid samples")
+    if "pairing" in report:
+        lines.append(f"Matched pairs: {report['pairing']['matched']}")
+    return "\n".join(lines)
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, nargs="?", help="local JSON file with sensor frames")
     parser.add_argument("--version", action="version", version=version())
     parser.add_argument("--demo", action="store_true", help="inspect included synthetic recording")
+    parser.add_argument("--gui", action="store_true", help="open optional desktop window")
     parser.add_argument("--summary", action="store_true", help="show concise readable report instead of JSON")
     parser.add_argument("--left")
     parser.add_argument("--right")
     parser.add_argument("--tolerance-ns", type=int, default=0)
     args = parser.parse_args(argv)
+    if args.gui:
+        if args.input is not None or args.demo or args.left or args.right or args.summary or args.tolerance_ns:
+            parser.error("--gui opens the file selection window; use it without analysis options.")
+        from perception_gui import main as gui_main
+        return gui_main()
     if args.demo and args.input is not None:
         parser.error("Choose either an input file or --demo.")
     if not args.demo and args.input is None:
@@ -75,11 +89,7 @@ def main(argv=None):
             raise ValueError("negative tolerance")
         report = inspect(load_frames(source), args.left, args.right, args.tolerance_ns)
         if args.summary:
-            print(f"Frames: {report['frame_count']}")
-            for row in report["frames"]:
-                print(f"{row['sensor_id']} ({row['modality']}): {row['quality']['valid_fraction']:.1%} valid samples")
-            if "pairing" in report:
-                print(f"Matched pairs: {report['pairing']['matched']}")
+            print(format_summary(report))
         else:
             print(json.dumps(report, allow_nan=False, indent=2))
     except ModuleNotFoundError as exc:
