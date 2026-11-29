@@ -31,3 +31,8 @@
 
 - Jednokomendowy tryb demonstracyjny, czytelne podsumowanie i dynamiczna wersja CLI.
 - Apache-2.0 dla kodu własnego; testy niezależne od numeru wydania.
+
+## 0.3.0 (2026-11-29)
+
+- Opcjonalny prosty interfejs Tk: otwarcie pliku JSON, demonstracja, raport i jawny eksport.
+- Instalacja przypiętej biblioteki jednym poleceniem; test zgodności z rejestrem zależności.

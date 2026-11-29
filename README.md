@@ -1,18 +1,24 @@
 # Robo Perception
 
-Aplikacja badawcza do analizy zarejestrowanych ramek RGB, głębi oraz LWIR. Aplikacja realizuje lokalny odczyt danych JSON, ocenę jakości i opcjonalne parowanie na wspólnym zegarze za pośrednictwem lib-prct.
+Aplikacja do lokalnej analizy nagrań ramek RGB, głębi i LWIR. Raportuje jakość próbek, a w CLI umożliwia parowanie czasowe na wspólnym zegarze.
+
+## Szybki start
+
+Python 3.11+ i Git. W izolowanym środowisku:
 
 ```bash
-git clone https://github.com/MatPomGit/lib-prct.git
-git -C lib-prct checkout 42b246aeb5d7f95662e377b7071eaa811b6b1d26
-python -m pip install -e lib-prct
-python src/perception_cli.py examples/frames.synthetic.json --left rgb --right depth --tolerance-ns 5
-```
-
-Najprostszy test po instalacji biblioteki:
-
-```bash
+python -m pip install -r requirements.txt
 python src/perception_cli.py --demo --summary
 ```
 
-Własny plik: `python src/perception_cli.py dane.json --summary`. Bez `--summary` wynik ma format JSON. `--help` pokazuje opcje, a `--version` bieżącą wersję. Wymaga Python 3.11+. Wynik JSON trafia na stdout, bez zapisu surowych danych i bez komunikacji z robotem. GUI, akwizycja ROS 2 i kalibracja pozostają planowane. Nie potwierdzono pracy na sprzęcie ani gotowości do wydania. Kod własny: Apache-2.0. Wydanie oraz prawa do zależności i danych wymagają osobnego sprawdzenia.
+Okno aplikacji (opcjonalna systemowa obsługa Tk):
+
+```bash
+python src/perception_cli.py --gui
+```
+
+Wybierz Open recording lub Demo, a następnie opcjonalnie Save report. CLI: `python src/perception_cli.py dane.json --summary`; bez `--summary` otrzymasz JSON. Parowanie: `--left rgb --right depth --tolerance-ns 5`. Opcje: `--help`, `--version`.
+
+Raport nie zawiera surowych próbek, ale identyfikatory i czasy mogą być wrażliwe. Nie zapisuje danych automatycznie, nie komunikuje się z robotem. ROS 2, podgląd obrazów i kalibracja urządzeń pozostają planowane. Brak walidacji na fizycznych sensorach.
+
+Kod własny: [Apache-2.0](LICENSE). Zewnętrzne zależności i dane zachowują własne warunki. Brak zatwierdzonego wydania.
