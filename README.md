@@ -23,3 +23,6 @@ Raport nie zawiera surowych próbek, ale identyfikatory i czasy mogą być wraż
 Kod własny: [Apache-2.0](LICENSE). Zewnętrzne zależności i dane zachowują własne warunki. Brak zatwierdzonego wydania.
 
 `python run.py` otwiera okno; pierwsze uruchomienie tworzy `.venv` i instaluje przypięte zależności. Tkinter, Python i Git muszą być dostępne w systemie.
+
+
+Linux: uruchom `run.sh` dwuklikiem (jeśli menedżer plików wykonuje skrypty) albo `./run.sh` w terminalu. Skrypt ma prawo wykonywania w Git i deleguje do `run.py`; argumenty CLI są przekazywane bez zmian. Jeśli menedżer otwiera tekst, wybierz Uruchom lub uruchom w terminalu.
