@@ -11,3 +11,6 @@ Przed każdą operacją modyfikującą środowisko sprawdź uprawnienia, właśc
 Zobacz [instalację](../installation.md), [wdrożenie](../architecture/deployment.md), [wydania](../releases.md) i [obsługę incydentów](../security/incident-response.md).
 
 Start: `python run.py` (GUI) lub `python run.py --demo --summary` (CLI). Launcher tworzy `.venv` i instaluje manifest runtime. Przy awarii sprawdź Python/Git/sieć i ponów start; nie instaluj globalnie.
+
+
+Linux: uruchom `run.sh` dwuklikiem (jeśli menedżer plików wykonuje skrypty) albo `./run.sh` w terminalu. Skrypt ma prawo wykonywania w Git i deleguje do `run.py`; argumenty CLI są przekazywane bez zmian. Jeśli menedżer otwiera tekst, wybierz Uruchom lub uruchom w terminalu.
