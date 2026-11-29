@@ -14,7 +14,7 @@ MAX_BYTES = 8 * 1024 * 1024
 MAX_SAMPLES = 1_000_000
 
 def load_frames(path: Path) -> list[Frame]:
-    from lib_prct import Frame
+    from lib_vis import Frame
     with path.open("rb") as stream:
         raw = stream.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
@@ -35,7 +35,7 @@ def load_frames(path: Path) -> list[Frame]:
 
 def inspect(frames: list[Frame], left: str | None = None, right: str | None = None,
             tolerance_ns: int = 0) -> dict:
-    from lib_prct import measure_quality, pair_frames
+    from lib_vis import measure_quality, pair_frames
     report = {"schema_version": 1, "frame_count": len(frames), "frames": [
         {"sensor_id": f.sensor_id, "clock_id": f.clock_id, "timestamp_ns": f.timestamp_ns,
          "modality": f.modality, "unit": f.unit, "quality": asdict(measure_quality(f))}
@@ -93,9 +93,9 @@ def main(argv=None):
         else:
             print(json.dumps(report, allow_nan=False, indent=2))
     except ModuleNotFoundError as exc:
-        if exc.name != "lib_prct":
+        if exc.name != "lib_vis":
             raise
-        print("Install lib-prct as described in README.md.", file=sys.stderr)
+        print("Install lib-vis as described in README.md.", file=sys.stderr)
         return 2
     except (OSError, ValueError, TypeError, OverflowError) as exc:
         print(f"Invalid input or analysis: {type(exc).__name__}", file=sys.stderr)

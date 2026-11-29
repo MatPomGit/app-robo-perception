@@ -36,3 +36,7 @@
 
 - Opcjonalny prosty interfejs Tk: otwarcie pliku JSON, demonstracja, raport i jawny eksport.
 - Instalacja przypiętej biblioteki jednym poleceniem; test zgodności z rejestrem zależności.
+
+## 0.3.1 (2026-11-29)
+
+- Zastąpiono lib-prct biblioteką lib-vis 0.2.0 z przypiętą rewizją; zachowano kontrakt analizy ramek.
