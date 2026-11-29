@@ -2,9 +2,9 @@
   "schema_version": 1,
   "dependencies": [
     {
-      "repository": "MatPomGit/lib-prct",
-      "commit": "8a4a8eea5b6c90bfebed38fcaeaf2bc4a2c91494",
-      "package": "lib_prct",
+      "repository": "MatPomGit/lib-vis",
+      "commit": "30e2273f36b7e0f0be439af742d45fc54a7bc4a4",
+      "package": "lib_vis",
       "version": "0.2.0",
       "status": "development_candidate"
     }
